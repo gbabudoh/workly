@@ -22,10 +22,13 @@ import Approvals from './Approvals';
 import Team from './Team';
 import Analytics from './Analytics';
 import Billing from './Billing';
+import SettingsView from './Settings';
 
-export type TabView = 'Task Board' | 'Calendar' | 'Chat' | 'Approvals' | 'Team' | 'Analytics' | 'Billing';
+export type TabView = 'Task Board' | 'Calendar' | 'Chat' | 'Approvals' | 'Team' | 'Analytics' | 'Billing' | 'Settings';
 
 function Sidebar({ activeTab, onTabChange, onLogout }: { activeTab: TabView, onTabChange: (tab: TabView) => void, onLogout: () => void }) {
+  const isSettingsActive = activeTab === 'Settings';
+
   return (
     <aside className="w-64 bg-workly-surface border-r border-gray-800 flex flex-col h-full flex-shrink-0">
       {/* App Header */}
@@ -101,7 +104,12 @@ function Sidebar({ activeTab, onTabChange, onLogout }: { activeTab: TabView, onT
             <p className="text-sm font-medium text-white truncate">Sarah Chen</p>
             <p className="text-xs text-gray-500 truncate">Owner</p>
           </div>
-          <Settings size={16} className="text-gray-500 hover:text-white transition-colors cursor-pointer" />
+          <button 
+            onClick={() => onTabChange('Settings')}
+            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${isSettingsActive ? 'bg-workly-accent text-white shadow-lg shadow-workly-accent/20' : 'text-gray-500 hover:text-white hover:bg-white/5'}`}
+          >
+            <Settings size={18} />
+          </button>
         </div>
       </div>
     </aside>
@@ -164,7 +172,7 @@ function App() {
       />
       <main className="flex-1 flex flex-col min-w-0 relative">
         <MainHeader activeTab={activeTab} />
-        <div className={`flex-1 overflow-hidden ${activeTab === 'Chat' || activeTab === 'Approvals' || activeTab === 'Team' || activeTab === 'Analytics' || activeTab === 'Billing' ? 'p-0' : 'p-8 overflow-y-auto'}`}>
+        <div className={`flex-1 overflow-hidden ${activeTab === 'Chat' || activeTab === 'Approvals' || activeTab === 'Team' || activeTab === 'Analytics' || activeTab === 'Billing' || activeTab === 'Settings' ? 'p-0' : 'p-8 overflow-y-auto'}`}>
           {activeTab === 'Task Board' ? (
             <SprintBoard />
           ) : activeTab === 'Calendar' ? (
@@ -179,6 +187,8 @@ function App() {
             <Analytics />
           ) : activeTab === 'Billing' ? (
             <Billing />
+          ) : activeTab === 'Settings' ? (
+            <SettingsView />
           ) : (
             <div className="flex flex-col items-center justify-center h-full text-center text-gray-500">
               <LayoutGrid size={48} className="mb-4 text-gray-700" />
