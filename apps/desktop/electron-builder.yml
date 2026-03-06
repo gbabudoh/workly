@@ -1,0 +1,16 @@
+appId: com.workly.desktop
+productName: Workly
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+mac:
+  category: public.app-category.productivity
+  target: [dmg, zip]
+win:
+  target: [nsis, portable]
+linux:
+  target: [AppImage, deb]
+publish:
+  provider: github

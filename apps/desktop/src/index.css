@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-workly-bg: #141416;
+  --color-workly-surface: #1E1F26;
+  --color-workly-card: #252733;
+  --color-workly-accent: #6E56CF;
+  --color-workly-green: #3E9B4F;
+  --color-workly-orange: #E68A1D;
+  --color-workly-red: #D9465B;
+  --font-display: "DM Sans", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-workly-bg);
+    color: white;
+    font-family: var(--font-body);
+  }
+}
+
+@layer utilities {
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2D3748;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4A5568;
+  }
+
+  /* Premium FullCalendar Theme */
+  .premium-calendar-container .fc {
+    --fc-page-bg-color: transparent;
+    --fc-neutral-bg-color: rgba(30, 31, 38, 0.4);
+    --fc-neutral-text-color: #9CA3AF;
+    --fc-border-color: rgba(75, 85, 99, 0.15); /* Very subtle borders */
+    
+    --fc-event-bg-color: var(--color-workly-accent);
+    --fc-event-border-color: transparent;
+    --fc-event-text-color: #fff;
+    --fc-event-selected-overlay-color: rgba(0, 0, 0, 0.2);
+    
+    --fc-today-bg-color: rgba(110, 86, 207, 0.05); /* very faint accent background */
+    --fc-now-indicator-color: var(--color-workly-red);
+    
+    font-family: var(--font-body);
+  }
+
+  .premium-calendar-container .fc-theme-standard th {
+    border-color: transparent;
+    border-bottom: 1px solid var(--fc-border-color);
+    padding: 12px 0;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6B7280;
+  }
+
+  .premium-calendar-container .fc-theme-standard td, 
+  .premium-calendar-container .fc-theme-standard .fc-scrollgrid {
+    border-color: var(--fc-border-color);
+  }
+  
+  /* Remove outer border */
+  .premium-calendar-container .fc-theme-standard .fc-scrollgrid {
+    border: none;
+  }
+
+  /* Make vertical lines very faint */
+  .premium-calendar-container .fc-timegrid-col.fc-day {
+    border-color: rgba(75, 85, 99, 0.05);
+  }
+
+  /* Event Styling */
+  .premium-calendar-container .fc-v-event {
+    border-radius: 6px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .premium-calendar-container .fc-v-event:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+    z-index: 10 !important;
+  }
+
+  .premium-calendar-container .fc-col-header-cell-cushion {
+    color: #9CA3AF;
+  }
+
+  .premium-calendar-container .fc-daygrid-day-number {
+    color: #9CA3AF;
+    font-weight: 500;
+    padding: 8px;
+  }
+  
+  .premium-calendar-container .fc-timegrid-slot-label-cushion {
+    color: #6B7280;
+    font-size: 0.75rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
